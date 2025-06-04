@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Application</title>
+    <script src="htmx.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 70%;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background-color: #F7D153;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+        .result-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>GitHub Notifications Search</h1>
+
+    <div class="search-container">
+        <form hx-get="/api/search" hx-target="#search-results">
+            <input type="text" name="query" placeholder="Enter your search query...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="results" id="search-results">
+    </div>
+
+</body>
+
+</html>
